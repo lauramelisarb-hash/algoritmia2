@@ -17,6 +17,8 @@ const {
     clientesRecurrentes,
     totalCiudadCadena,
     totalCiudadUnaPasada,
+    clientesRecurrentesSet,
+    clientesRecurrentesMap,
 } = require("./analitica");
 
 const { generarVentas } = require("./generador");
@@ -78,3 +80,9 @@ console.log("Versión encadenada:", resultadoCadena);
 console.log("Versión una pasada:", resultadoUnaPasada);
 
 console.log("¿Los resultados son iguales?", resultadoCadena === resultadoUnaPasada);
+
+
+const resultadoOriginal = clientesRecurrentes(ventas);
+const resultadoSet = clientesRecurrentesSet(ventas);
+const resultadoMap = clientesRecurrentesMap(ventas);
+
