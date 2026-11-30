@@ -19,10 +19,12 @@ const {
     totalCiudadUnaPasada,
     clientesRecurrentesSet,
     clientesRecurrentesMap,
+    comboRegalo
 } = require("./analitica");
 
 const { generarVentas } = require("./generador");
 
+const { catalogo } = require("./catalogo");
 
 console.log("\nTOTAL VENDIDO");
 console.log(totalVendido(ventas));
@@ -86,3 +88,5 @@ const resultadoOriginal = clientesRecurrentes(ventas);
 const resultadoSet = clientesRecurrentesSet(ventas);
 const resultadoMap = clientesRecurrentesMap(ventas);
 
+console.log("\n===== COMBO REGALO =====");
+console.log(comboRegalo(catalogo, 87000));

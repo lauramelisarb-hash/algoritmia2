@@ -322,6 +322,44 @@ function clientesRecurrentesMap(ventas) {
     return recurrentes;
 }
 
+//MiniReto 10//
+
+function comboRegalo(catalogo, valor) {
+
+    for (const producto1 of catalogo) {
+
+        for (const producto2 of catalogo) {
+
+            if (producto1 !== producto2 && producto1.precio + producto2.precio === valor) {
+                return [producto1, producto2];
+            }
+
+        }
+    }
+
+    return null;
+}
+
+function comboRegaloMap(catalogo, valor) {
+    const preciosVistos = new Map();
+
+    for (const producto of catalogo) {
+        const complemento = valor - producto.precio;
+        if (preciosVistos.has(complemento)){
+            return [preciosVistos.get(complemento), producto];
+    
+        }
+        preciosVistos.set(producto.precio, producto);
+    }
+
+    return null;
+}
+
+
+
+
+
+
 module.exports = {
     valorVenta,
     totalVendido,
@@ -345,4 +383,5 @@ module.exports = {
     totalCiudadCadena,
     totalCiudadUnaPasada,
     comprasPorCliente,
+    comboRegalo,
 };
