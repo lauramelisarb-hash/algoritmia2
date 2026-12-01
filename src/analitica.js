@@ -291,7 +291,6 @@ function totalCiudadUnaPasada(ventas, ciudad) {
 
 // Dia 3 semana 1//
 
-
 function comprasPorCliente(ventas) {
     const compras = new Map();
 
@@ -307,7 +306,6 @@ function comprasPorCliente(ventas) {
 
     return compras;
 }
-
 
 function clientesRecurrentesMap(ventas) {
     const compras = comprasPorCliente(ventas);
@@ -355,9 +353,130 @@ function comboRegaloMap(catalogo, valor) {
     return null;
 }
 
+function productoEstrellaPorCiudad(ventas) {
+    const frecuencias = new Map();
 
+    // Primer recorrido: contar productos por ciudad
+    for (const venta of ventas) {
+        const ciudad = venta.ciudad.trim().toLowerCase();
+        const producto = venta.producto;
 
+        if (!frecuencias.has(ciudad)) {
+            frecuencias.set(ciudad, new Map());
+        }
 
+        const productosCiudad = frecuencias.get(ciudad);
+
+        if (productosCiudad.has(producto)) {
+            productosCiudad.set(producto, productosCiudad.get(producto) + 1);
+        } else {
+            productosCiudad.set(producto, 1);
+        }
+    }
+
+    // Segundo recorrido: encontrar el producto estrella de cada ciudad
+    const resultado = {};
+
+    for (const [ciudad, productos] of frecuencias) {
+        let productoEstrella = null;
+        let maxVentas = 0;
+
+        for (const [producto, cantidad] of productos) {
+            if (cantidad > maxVentas) {
+                maxVentas = cantidad;
+                productoEstrella = producto;
+            }
+        }
+
+        resultado[ciudad] = productoEstrella;
+    }
+
+    return resultado;
+}
+
+function primerClienteUnico(ventas) {
+    const frecuencias = new Map();
+
+    // Primer recorrido: contar las apariciones de cada cliente
+    for (const venta of ventas) {
+        const cliente = venta.cliente;
+
+        if (frecuencias.has(cliente)) {
+            frecuencias.set(cliente, frecuencias.get(cliente) + 1);
+        } else {
+            frecuencias.set(cliente, 1);
+        }
+    }
+
+    // Segundo recorrido: encontrar el primer cliente que aparece una sola vez
+    for (const venta of ventas) {
+        const cliente = venta.cliente;
+
+        if (frecuencias.get(cliente) === 1) {
+            return cliente;
+        }
+    }
+
+    return null;
+}
+
+function mejorSemanaBruta(dias, k) {
+    if (k > dias.length || k <= 0) {
+        return null;
+    }
+
+    let mejorTotal = 0;
+    let diaInicio = 0;
+
+    for (let i = 0; i <= dias.length - k; i++) {
+        let total = 0;
+
+        for (let j = i; j < i + k; j++) {
+            total += dias[j];
+        }
+
+        if (total > mejorTotal) {
+            mejorTotal = total;
+            diaInicio = i + 1;
+        }
+    }
+
+    return {
+        total: mejorTotal,
+        diaInicio: diaInicio
+    };
+}
+
+function mejorSemana(dias, k) {
+    if (k > dias.length || k <= 0) {
+        return null;
+    }
+
+    let total = 0;
+
+    // Calcular la primera ventana
+    for (let i = 0; i < k; i++) {
+        total += dias[i];
+    }
+
+    let mejorTotal = total;
+    let diaInicio = 1;
+
+    // Deslizar la ventana
+    for (let i = k; i < dias.length; i++) {
+        total = total - dias[i - k] + dias[i];
+
+        if (total > mejorTotal) {
+            mejorTotal = total;
+            diaInicio = i - k + 2;
+        }
+    }
+
+    return {
+        total: mejorTotal,
+        diaInicio: diaInicio
+    };
+}
 
 
 module.exports = {
@@ -384,4 +503,9 @@ module.exports = {
     totalCiudadUnaPasada,
     comprasPorCliente,
     comboRegalo,
+    comboRegaloMap,
+    productoEstrellaPorCiudad,
+    primerClienteUnico,
+    mejorSemanaBruta,
+    mejorSemana,
 };

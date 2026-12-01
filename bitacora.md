@@ -236,3 +236,65 @@ Aunque la versión encadenada es legible y también tiene complejidad temporal O
 
 El reto permitió comprender que dos algoritmos pueden producir el mismo resultado y tener la misma complejidad temporal, pero utilizar diferentes cantidades de memoria. Por eso, al desarrollar soluciones debemos considerar tanto la legibilidad como la eficiencia.
 
+## MiniReto 10 – Campaña de regalos de fin de año
+
+### 1. Combo regalo
+
+Se implementaron dos versiones para encontrar dos productos cuyo precio sumado corresponda al valor de una tarjeta de regalo.
+
+- **Versión inicial (`comboRegalo`):** utiliza dos ciclos anidados para comparar todos los pares de productos. Su complejidad temporal es O(n²).
+- **Versión optimizada (`comboRegaloMap`):** utiliza un Map para almacenar los precios de los productos ya recorridos. Calcula el complemento que falta y comprueba si ya existe en el Map.
+
+**Complejidad de la versión optimizada:**
+- Tiempo: O(n) promedio.
+- Espacio: O(n).
+
+**Pruebas realizadas:**
+- Tarjeta de $87.000: encuentra Origen Huila 500 g y Origen Sierra 500 g.
+- Tarjeta de $61.000: encuentra Origen Nariño 250 g y Taza de cerámica.
+- Tarjeta de $200.000: devuelve null porque no existe una combinación.
+
+### 2. Producto estrella por ciudad
+
+Se implementó la función `productoEstrellaPorCiudad(ventas)` utilizando Map para contar la frecuencia de cada producto por ciudad.
+
+Primero se agrupan las ciudades y se cuentan las apariciones de sus productos. Después se identifica el producto con mayor frecuencia en cada ciudad.
+
+Se normalizan los nombres de las ciudades utilizando `trim()` y `toLowerCase()` para evitar diferencias ocasionadas por espacios o mayúsculas.
+
+**Regla de desempate:** si dos productos tienen la misma frecuencia máxima, se conserva el primero que aparece en el historial de ventas.
+
+**Complejidad:**
+- Tiempo: O(n) promedio.
+- Espacio: O(n).
+
+**Resultado obtenido:**
+- Medellín: Origen Huila 500 g.
+- Bogotá: Origen Nariño 250 g.
+- Cali: Prensa francesa.
+- Pereira: Origen Huila 500 g.
+
+### 3. Primer cliente único
+
+Se implementó la función `primerClienteUnico(ventas)` utilizando Map para contar las apariciones de cada cliente.
+
+La solución realiza dos recorridos:
+1. Cuenta cuántas veces aparece cada cliente.
+2. Recorre nuevamente las ventas en su orden original y devuelve el primer cliente cuya frecuencia sea igual a 1.
+
+Si no existe un cliente único, devuelve null.
+
+**Complejidad:**
+- Tiempo: O(n).
+- Espacio: O(n).
+
+**Resultado de la prueba:** C04.
+
+### 4. Conclusiones
+
+El uso de Map permitió resolver problemas de búsqueda y conteo de manera eficiente.
+
+Se identificó que una solución con ciclos anidados puede tener complejidad O(n²), mientras que el uso adecuado de Map permite obtener soluciones de complejidad O(n) promedio.
+
+También se trabajó con casos sin solución, arreglos vacíos y reglas de desempate.
+

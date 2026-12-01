@@ -20,6 +20,8 @@ const {
     clientesRecurrentes,
     totalCiudadCadena,
     totalCiudadUnaPasada,
+    mejorSemanaBruta,
+    mejorSemana,
 } = require("./analitica");
 
 // ==================================
@@ -169,3 +171,39 @@ medirTiempo("totalPorCiudadMedido", () => {
 medirTiempo("valorVenta", () => {
     valorVenta(ventas10k[0]);
 });
+
+const { performance } = require("node:perf_hooks");
+
+// ==================================
+// PRUEBA: MEJOR SEMANA - 100.000 DÍAS
+// ==================================
+
+const ventasAleatorias = Array.from(
+    { length: 100000 },
+    () => Math.floor(Math.random() * 1000) + 1
+);
+
+const k = 7;
+
+// Medir fuerza bruta
+let inicio = performance.now();
+const resultadoBruta = mejorSemanaBruta(ventasAleatorias, k);
+let fin = performance.now();
+
+const tiempoBruta = fin - inicio;
+
+// Medir ventana deslizante
+inicio = performance.now();
+const resultadoOptimizado = mejorSemana(ventasAleatorias, k);
+fin = performance.now();
+
+const tiempoOptimizado = fin - inicio;
+
+console.log("\nCOMPARACIÓN DE MEJOR SEMANA");
+console.log("¿Los resultados coinciden?:",
+    JSON.stringify(resultadoBruta) === JSON.stringify(resultadoOptimizado)
+);
+
+console.log("Tiempo fuerza bruta:", tiempoBruta.toFixed(4), "ms");
+console.log("Tiempo ventana deslizante:", tiempoOptimizado.toFixed(4), "ms");
+
