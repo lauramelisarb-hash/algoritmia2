@@ -298,3 +298,78 @@ Se identificó que una solución con ciclos anidados puede tener complejidad O(n
 
 También se trabajó con casos sin solución, arreglos vacíos y reglas de desempate.
 
+# MiniReto 11 – Ventana deslizante y dos punteros
+
+## 1. Mejor semana de ventas
+
+Se implementaron dos funciones para encontrar el bloque de siete días consecutivos con mayores ventas.
+
+- `mejorSemanaBruta(dias, k)`: suma cada bloque desde cero utilizando dos ciclos.
+- `mejorSemana(dias, k)`: utiliza ventana deslizante, sumando el día que entra y restando el día que sale.
+
+**Resultado de septiembre:**
+- Día de inicio: 24.
+- Total: 3.670 miles de pesos.
+
+**Traza de las primeras tres ventanas:**
+
+| Ventana | Operación | Total |
+|---|---|---:|
+| Días 1–7 | Suma inicial | 3.230 |
+| Días 2–8 | 3.230 - 320 + 300 | 3.210 |
+| Días 3–9 | 3.210 - 410 + 290 | 3.090 |
+
+**Prueba de rendimiento:**
+
+Se generaron 100.000 días aleatorios.
+
+- Fuerza bruta: 2.2296 ms.
+- Ventana deslizante: 1.3526 ms.
+- Los resultados coincidieron.
+
+**Complejidad:**
+- Fuerza bruta: O(n × k).
+- Ventana deslizante: O(n).
+- Espacio adicional: O(1) en ambas.
+
+La ventana deslizante evita repetir las sumas y permite recorrer los datos de manera lineal.
+
+## 2. Par más cercano al presupuesto
+
+Se implementó `parMasCercano(precios, presupuesto)` utilizando dos punteros sobre los precios ordenados de menor a mayor.
+
+La función compara los extremos del arreglo:
+- Si la suma supera el presupuesto, mueve el puntero derecho hacia la izquierda.
+- Si la suma no supera el presupuesto, guarda la combinación si es mejor y mueve el puntero izquierdo hacia la derecha.
+
+**Resultados de las pruebas:**
+
+| Presupuesto | Productos | Total |
+|---|---|---:|
+| $100.000 | Filtros de papel + Huila 1 kg | $97.000 |
+| $140.000 | Sierra 500 g + Prensa francesa | $140.000 |
+| $40.000 | Sin combinación | null |
+
+**Traza para presupuesto de $100.000:**
+
+1. Filtros + Molino = $138.000. Se mueve derecha.
+2. Filtros + Prensa = $113.000. Se mueve derecha.
+3. Filtros + Huila 1 kg = $97.000. Se guarda la combinación y se mueve izquierda.
+4. Nariño + Huila 1 kg = $105.000. Se mueve derecha.
+5. Nariño + Sierra = $71.000. Se mueve izquierda.
+6. Taza + Sierra = $80.000. Se mueve izquierda.
+7. Huila 500 g + Sierra = $87.000. Se mueve izquierda.
+
+La mejor combinación encontrada fue Filtros de papel + Huila 1 kg, con $97.000.
+
+**Complejidad:**
+- Ordenamiento: O(n log n).
+- Recorrido con dos punteros: O(n).
+- Complejidad temporal total: O(n log n).
+- Espacio adicional: O(n), considerando la copia del catálogo y el ordenamiento.
+
+## 3. Conclusión
+
+En este reto se aplicaron dos técnicas de optimización: ventana deslizante y dos punteros.
+
+Se comprobó que es posible reducir operaciones innecesarias aprovechando resultados anteriores y el orden de los datos.

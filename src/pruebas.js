@@ -25,6 +25,7 @@ const {
     primerClienteUnico,
     mejorSemanaBruta,
     mejorSemana,
+    parMasCercano,
 
 } = require("./analitica");
 
@@ -140,3 +141,14 @@ console.log(mejorSemanaBruta(ventasDiarias, 7));
 
 console.log("VENTANA DESLIZANTE:");
 console.log(mejorSemana(ventasDiarias, 7));
+
+console.log("\nPAR MÁS CERCANO");
+
+console.log("Presupuesto 100.000:");
+console.log(parMasCercano(catalogo, 100000));
+
+console.log("Presupuesto 140.000:");
+console.log(parMasCercano(catalogo, 140000));
+
+console.log("Presupuesto 40.000:");
+console.log(parMasCercano(catalogo, 40000));
